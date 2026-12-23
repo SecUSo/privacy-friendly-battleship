@@ -29,7 +29,8 @@
         <activity
             android:name="org.secuso.privacyfriendlybattleship.ui.SettingsActivity"
             android:label="@string/settings"
-            android:parentActivityName="org.secuso.privacyfriendlybattleship.ui.MainActivity">
+            android:parentActivityName="org.secuso.privacyfriendlybattleship.ui.MainActivity"
+            android:theme="@style/PrivacyFriendlyCoreTheme.NoActionBar">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value="org.secuso.privacyfriendlybattleship.ui.MainActivity" />

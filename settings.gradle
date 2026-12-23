@@ -1,1 +1,54 @@
+
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+
+    resolutionStrategy {
+        eachPlugin {
+            if (requested.id.id == "com.android.application" ||
+                    requested.id.id == "com.android.library") {
+                useVersion("8.13.1")
+            }
+
+            if (requested.id.id == "org.jetbrains.kotlin.android" ||
+                    requested.id.id == "kotlin-android" ||
+                    requested.id.id == "kotlin-parcelize" ||
+                    requested.id.id == "org.jetbrains.kotlin.plugin.parcelize") {
+                useModule("org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.20")
+            }
+
+            if (requested.id.id == "com.google.devtools.ksp") {
+                useVersion("2.2.20-2.0.4")
+            }
+        }
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.PREFER_PROJECT)
+
+    repositories {
+        google()
+        mavenCentral()
+    }
+
+    versionCatalogs {
+        create("libs") {
+            from(files("libs/pfa-core/libs.versions.toml"))
+        }
+    }
+}
+
+rootProject.name = "privacy-friendly-battleship"
+
 include ':app'
+include ':model'
+include ':ui-view'
+include ':backup-api'
+
+project(':model').projectDir = file('libs/pfa-core/model')
+project(':ui-view').projectDir = file('libs/pfa-core/ui-view')
+project(':backup-api').projectDir = file('libs/pfa-core/libs/privacy-friendly-backup-api/BackupAPI')

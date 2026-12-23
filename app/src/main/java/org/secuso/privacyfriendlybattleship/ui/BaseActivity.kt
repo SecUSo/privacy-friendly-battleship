@@ -36,8 +36,8 @@ import androidx.drawerlayout.widget.DrawerLayout
 import com.google.android.material.navigation.NavigationView
 import org.secuso.privacyfriendlybattleship.R
 import org.secuso.privacyfriendlybattleship.util.LogTag
-import org.secuso.privacyfriendlybattleship.util.PrefManager
-
+import org.secuso.privacyfriendlybattleship.BattleshipPreferences
+import org.secuso.privacyfriendlybattleship.PFAApplication
 /**
  * Created by Chris on 04.07.2016. Edited by Ali Kalsen on 08.03.2017
  */
@@ -47,12 +47,11 @@ open class BaseActivity : AppCompatActivity(), NavigationView.OnNavigationItemSe
     private lateinit var mNavigationView: NavigationView
 
     // Helper
-    protected lateinit var mSharedPreferences: PrefManager
-
+    protected lateinit var mSharedPreferences: BattleshipPreferences
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        mSharedPreferences = PrefManager(this.baseContext)
+        mSharedPreferences = (application as PFAApplication).battleshipPreferences
 
         onBackPressedDispatcher.addCallback(this) {
             val drawer = findViewById<DrawerLayout>(R.id.drawer_layout)

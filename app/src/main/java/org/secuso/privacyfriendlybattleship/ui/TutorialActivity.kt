@@ -30,8 +30,8 @@ import androidx.viewpager.widget.ViewPager
 import androidx.viewpager.widget.ViewPager.OnPageChangeListener
 import org.secuso.privacyfriendlybattleship.R
 import org.secuso.privacyfriendlybattleship.util.LogTag
-import org.secuso.privacyfriendlybattleship.util.PrefManager
-
+import org.secuso.privacyfriendlybattleship.BattleshipPreferences
+import org.secuso.privacyfriendlybattleship.PFAApplication
 /**
  * Class structure taken from tutorial at http://www.androidhive.info/2016/05/android-build-intro-slider-app/
  */
@@ -46,13 +46,12 @@ class TutorialActivity : AppCompatActivity() {
 
     private lateinit var btnNext: Button
     private lateinit var btnSkip: Button
-    private lateinit var mSharedPreferences: PrefManager
-
+    private lateinit var mSharedPreferences: BattleshipPreferences
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         // Checking for first time launch - before calling setContentView()
-        mSharedPreferences = PrefManager(this)
+        mSharedPreferences = (application as PFAApplication).battleshipPreferences
         if (!mSharedPreferences.isFirstTutorialStart && (intent == null || ACTION_SHOW_ANYWAYS != intent.action)) {
             launchHomeScreen()
             finish()
